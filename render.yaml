@@ -3,7 +3,7 @@ services:
     name: apex-app
     runtime: docker
     plan: free
-    region: oregon
+    region: ohio
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /actuator/health
@@ -28,7 +28,7 @@ services:
     name: apex-inference
     runtime: python
     plan: free
-    region: oregon
+    region: ohio
     rootDir: nlp-pipeline/inference
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
