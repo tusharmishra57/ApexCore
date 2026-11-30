@@ -1,0 +1,14 @@
+# ============================================================
+# ApexCore NLP Forecasting Pipeline — Kaggle Dependencies
+# Most of these are pre-installed on Kaggle kernels.
+# Pin only if a specific version is required.
+# ============================================================
+xgboost>=2.0
+scikit-learn>=1.3
+pandas>=2.0
+numpy>=1.24
+nltk>=3.8
+ta>=0.11.0          # Technical Analysis library
+matplotlib>=3.7
+seaborn>=0.13
+joblib>=1.3

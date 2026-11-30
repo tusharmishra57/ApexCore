@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: apex-app
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: APEX_AUTH_SECRET
+        generateValue: true
+      - key: APEX_NLP_INFERENCE_URL
+        fromService:
+          name: apex-inference
+          type: web
+          property: hostport
+      - key: APEX_WAL_DIRECTORY
+        value: /tmp/apex-data/wal
+
+  - type: web
+    name: apex-inference
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: nlp-pipeline/inference
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11

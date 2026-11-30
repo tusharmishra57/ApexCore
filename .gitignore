@@ -1,0 +1,10 @@
+**/node_modules/
+**/target/
+ui/dist/
+data/
+apache-maven-*/
+maven*.zip
+*.log
+.env
+.env.*
+!.env.example
